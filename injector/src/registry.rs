@@ -39,4 +39,8 @@ pub const MODS: &[Mod] = &[
         name: "change_persistent_wrecks",
         about: "Wrecks stay on the map. In network games, all players need the same choice here.",
     },
+    Mod {
+        name: "speed_skip_load_confirmations",
+        about: "No more box that says a saved game was loaded.",
+    },
 ];

@@ -24,6 +24,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`fix_mission_seeds`](mods/fix_mission_seeds/README.md) | Every new mission is different, instead of some being copies of each other |
 | [`fix_reaction_baiting`](mods/fix_reaction_baiting/README.md) | Enemies no longer waste shots on attacks with a weapon that can't fire |
 | [`change_persistent_wrecks`](mods/change_persistent_wrecks/README.md) | Wrecks stay on the map for the whole battle |
+| [`speed_skip_load_confirmations`](mods/speed_skip_load_confirmations/README.md) | No more box that says a saved game was loaded |
 
 Each one demonstrates a different part of the merge:
 
@@ -41,6 +42,8 @@ Each one demonstrates a different part of the merge:
   the game's own functions, and changes only one step.
 - **`change_persistent_wrecks`** changes a few bytes of *code* in the middle of a long function, and
   hooks a second function. One mod can do both.
+- **`speed_skip_load_confirmations`** is the simplest kind of *hook*: it skips one case, and leaves
+  the rest to the original function.
 
 Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
 Changes apply the next time the game starts.
