@@ -62,6 +62,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "fix_bioderm_facility_audio_glitch"
+version = "0.1.0"
+dependencies = [
+ "injector-api",
+]
+
+[[package]]
 name = "fix_mission_seeds"
 version = "0.1.0"
 dependencies = [

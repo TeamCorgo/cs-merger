@@ -51,4 +51,8 @@ pub const MODS: &[Mod] = &[
         name: "speed_add_load_career",
         about: "Load Career is on the General Menu, right after Single Player.",
     },
+    Mod {
+        name: "fix_bioderm_facility_audio_glitch",
+        about: "In the Bio Room, holding the mouse button or a key opens a station once, not again and again.",
+    },
 ];

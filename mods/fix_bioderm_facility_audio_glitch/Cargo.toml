@@ -1,0 +1,11 @@
+[package]
+name = "fix_bioderm_facility_audio_glitch"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+injector-api.workspace = true
