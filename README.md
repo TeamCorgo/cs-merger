@@ -22,6 +22,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`modern_file_dialog`](mods/modern_file_dialog/README.md) | Loading and saving use the modern Windows file window |
 | [`fit_zoom`](mods/fit_zoom/README.md) | Enlarges the game to fill its window, and shows more of the map in battles |
 | [`fix_mission_seeds`](mods/fix_mission_seeds/README.md) | Every new mission is different, instead of some being copies of each other |
+| [`fix_reaction_baiting`](mods/fix_reaction_baiting/README.md) | Enemies no longer waste shots on attacks with a weapon that can't fire |
 
 Each one demonstrates a different part of the merge:
 
@@ -35,6 +36,8 @@ Each one demonstrates a different part of the merge:
   *smooth* look.
 - **`fix_mission_seeds`** replaces a whole *function* of the game with a Rust version, to fix a bug
   in the original game.
+- **`fix_reaction_baiting`** does the same for the *rules* of a battle. Its replacement calls many of
+  the game's own functions, and changes only one step.
 
 Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
 Changes apply the next time the game starts.

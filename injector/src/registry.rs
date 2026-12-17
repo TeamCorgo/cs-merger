@@ -31,4 +31,8 @@ pub const MODS: &[Mod] = &[
         name: "fix_mission_seeds",
         about: "Every new mission is different, instead of some being copies of each other.",
     },
+    Mod {
+        name: "fix_reaction_baiting",
+        about: "Enemies no longer waste shots on attacks with a weapon that can't fire.",
+    },
 ];

@@ -55,6 +55,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "fix_reaction_baiting"
+version = "0.1.0"
+dependencies = [
+ "injector-api",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
