@@ -13,6 +13,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "change_hault_movement_on_reaction_fire"
+version = "0.1.0"
+dependencies = [
+ "injector-api",
+]
+
+[[package]]
 name = "change_persistent_wrecks"
 version = "0.1.0"
 dependencies = [

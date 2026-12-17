@@ -43,4 +43,8 @@ pub const MODS: &[Mod] = &[
         name: "speed_skip_load_confirmations",
         about: "No more box that says a saved game was loaded.",
     },
+    Mod {
+        name: "change_hault_movement_on_reaction_fire",
+        about: "Your walking unit stops when an enemy shoots at it, hit or miss.",
+    },
 ];
