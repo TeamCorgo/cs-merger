@@ -28,6 +28,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`change_hault_movement_on_reaction_fire`](mods/change_hault_movement_on_reaction_fire/README.md) | Your walking unit stops when an enemy shoots at it, hit or miss |
 | [`speed_add_load_career`](mods/speed_add_load_career/README.md) | Load Career is on the General Menu, right after Single Player |
 | [`fix_bioderm_facility_audio_glitch`](mods/fix_bioderm_facility_audio_glitch/README.md) | In the Bio Room, holding the mouse button or a key opens a station once |
+| [`speed_skip_cutscenes`](mods/speed_skip_cutscenes/README.md) | Promotion videos don't play by themselves, except the last one |
 
 Each one demonstrates a different part of the merge:
 
@@ -51,6 +52,8 @@ Each one demonstrates a different part of the merge:
   step of its own.
 - **`speed_add_load_career`** rearranges the game's own *menu buttons*, without adding any.
 - **`fix_bioderm_facility_audio_glitch`** fixes a bug in how the game reads the *mouse and keyboard*.
+- **`speed_skip_cutscenes`** replaces one small *function* that about ten screens ask, so one change
+  covers all of them.
 
 Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
 Changes apply the next time the game starts.

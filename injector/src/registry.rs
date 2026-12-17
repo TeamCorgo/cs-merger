@@ -55,4 +55,8 @@ pub const MODS: &[Mod] = &[
         name: "fix_bioderm_facility_audio_glitch",
         about: "In the Bio Room, holding the mouse button or a key opens a station once, not again and again.",
     },
+    Mod {
+        name: "speed_skip_cutscenes",
+        about: "Promotion videos don't play by themselves, except the last one. Watch them in Communications.",
+    },
 ];
