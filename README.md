@@ -21,6 +21,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`replace_about`](mods/replace_about/README.md) | Shows our own text in the About window |
 | [`modern_file_dialog`](mods/modern_file_dialog/README.md) | Loading and saving use the modern Windows file window |
 | [`fit_zoom`](mods/fit_zoom/README.md) | Enlarges the game to fill its window, and shows more of the map in battles |
+| [`fix_mission_seeds`](mods/fix_mission_seeds/README.md) | Every new mission is different, instead of some being copies of each other |
 
 Each one demonstrates a different part of the merge:
 
@@ -32,6 +33,8 @@ Each one demonstrates a different part of the merge:
 - **`fit_zoom`** shows that a feature from Revival, `csfit`, can be moved to the new format, which
   uses MinHook, without much trouble. It also has a setting that players can choose: a *sharp* or
   *smooth* look.
+- **`fix_mission_seeds`** replaces a whole *function* of the game with a Rust version, to fix a bug
+  in the original game.
 
 Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
 Changes apply the next time the game starts.

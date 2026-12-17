@@ -27,4 +27,8 @@ pub const MODS: &[Mod] = &[
         name: "fit_zoom",
         about: "Enlarges the game to fill its window.",
     },
+    Mod {
+        name: "fix_mission_seeds",
+        about: "Every new mission is different, instead of some being copies of each other.",
+    },
 ];
