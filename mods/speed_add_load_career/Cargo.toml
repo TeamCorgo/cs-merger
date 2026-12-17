@@ -1,0 +1,11 @@
+[package]
+name = "speed_add_load_career"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+injector-api.workspace = true

@@ -47,4 +47,8 @@ pub const MODS: &[Mod] = &[
         name: "change_hault_movement_on_reaction_fire",
         about: "Your walking unit stops when an enemy shoots at it, hit or miss.",
     },
+    Mod {
+        name: "speed_add_load_career",
+        about: "Load Career is on the General Menu, right after Single Player.",
+    },
 ];
