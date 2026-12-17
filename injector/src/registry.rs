@@ -35,4 +35,8 @@ pub const MODS: &[Mod] = &[
         name: "fix_reaction_baiting",
         about: "Enemies no longer waste shots on attacks with a weapon that can't fire.",
     },
+    Mod {
+        name: "change_persistent_wrecks",
+        about: "Wrecks stay on the map. In network games, all players need the same choice here.",
+    },
 ];

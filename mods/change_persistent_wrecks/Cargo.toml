@@ -1,0 +1,11 @@
+[package]
+name = "change_persistent_wrecks"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+injector-api.workspace = true
