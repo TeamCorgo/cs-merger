@@ -1,2 +1,67 @@
 # cs-merger
-Integrating Revival project with V1.3
+
+A technical preview of merging Revival with V1.3, for MissionForce: CyberStorm.
+
+A patched copy of `CSTORM.EXE` loads our DLL at startup, and that loads the mods. The mods change
+the game while it runs.
+
+| Folder | What it does |
+|---|---|
+| [`patcher`](patcher/README.md) | Makes a copy of the game's exe that imports `injector.dll` |
+| [`injector`](injector/README.md) | Loads the mods that are switched on, and gives them an API to hook into the game |
+| `mods/*` | The mods. Each one becomes its own DLL |
+
+Each program is written in Rust and compiled inside Docker, so you don't need to install Rust.
+
+## Mods
+
+| Mod | What it does |
+|---|---|
+| [`direct_exit`](mods/direct_exit/README.md) | Exit Game closes the game at once, without the ad for CyberStorm 2 |
+| [`replace_about`](mods/replace_about/README.md) | Shows our own text in the About window |
+| [`modern_file_dialog`](mods/modern_file_dialog/README.md) | Loading and saving use the modern Windows file window |
+| [`fit_zoom`](mods/fit_zoom/README.md) | Enlarges the game to fill its window, and shows more of the map in battles |
+
+Each one demonstrates a different part of the merge:
+
+- **`direct_exit`** switches an *address* in the game. It is easy to see whether it works, so it is
+  a quick check that everything is installed correctly.
+- **`replace_about`** changes *data* in the game, and is just as easy to check.
+- **`modern_file_dialog`** is a complex one. It replaces the Windows functions that `CWARSDLL.DLL`
+  calls, and covers saving and loading for both `.cbs` and `.hrc` files.
+- **`fit_zoom`** shows that a feature from Revival, `csfit`, can be moved to the new format, which
+  uses MinHook, without much trouble. It also has a setting that players can choose: a *sharp* or
+  *smooth* look.
+
+Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
+Changes apply the next time the game starts.
+
+## Building
+
+You need Docker, a shell like WSL, and your own original `CSTORM.EXE`. The game's files are not in
+this repository.
+
+1. Set the two paths at the top of `build.sh`: `INPUT` is the original exe, and `OUTPUT` is the
+   folder for the result.
+2. Run it:
+
+   ```
+   bash build.sh
+   ```
+
+The script does everything:
+
+1. Compiles the injector and each mod, and writes `settings.toml` with the defaults.
+2. Reads the original exe, and saves a patched copy that loads the injector. The original is never
+   changed.
+3. Places all of it in the output folder:
+
+   ```
+   CSTORM.EXE
+   injector.dll
+   settings.toml
+   mods/<name>.dll
+   ```
+
+To play, these files have to be in the game's folder. Each build resets `settings.toml` in the
+output folder to the defaults.

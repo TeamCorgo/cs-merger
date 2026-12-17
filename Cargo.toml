@@ -1,0 +1,17 @@
+[workspace]
+members = ["injector", "injector/api", "injector/defaults", "mods/*"]
+exclude = ["patcher"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+injector-api = { path = "injector/api" }
+windows-sys = "0.61"
+
+[profile.release]
+strip = true
+panic = "abort"

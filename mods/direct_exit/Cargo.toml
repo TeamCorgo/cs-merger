@@ -1,0 +1,11 @@
+[package]
+name = "direct_exit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+injector-api.workspace = true

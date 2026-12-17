@@ -1,0 +1,30 @@
+//! The list of mods. A new mod has to be added here.
+//!
+//! Players switch mods on and off in `settings.toml`. New mods start switched on.
+
+pub struct Mod {
+    /// The mod is loaded from `mods/<name>.dll`, next to the game.
+    pub name: &'static str,
+    /// Tells players in `settings.toml` what the mod does.
+    pub about: &'static str,
+}
+
+/// Loaded from top to bottom.
+pub const MODS: &[Mod] = &[
+    Mod {
+        name: "direct_exit",
+        about: "Exit Game closes the game at once, without the ad for CyberStorm 2.",
+    },
+    Mod {
+        name: "replace_about",
+        about: "Shows our own text in the About window.",
+    },
+    Mod {
+        name: "modern_file_dialog",
+        about: "Loading and saving use the modern Windows file window.",
+    },
+    Mod {
+        name: "fit_zoom",
+        about: "Enlarges the game to fill its window.",
+    },
+];
