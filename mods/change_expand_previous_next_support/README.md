@@ -185,6 +185,10 @@ Once a frame, the buttons show when the screen shows the Herc (mode 1 or 2) and 
 least two Hercs. Otherwise they hide, like the game's own controls (flags `+0x14`, bits 21 to 23),
 and the screen's background is put back where they were (`CopyBufferRect` from layer 1).
 
+By then, the game may already have drawn its own controls in that place, like Yes and No when
+selling a Herc, which reach x 355. So when the buttons hide, the mod has the game draw all its
+controls again (`InvalidateShellScreenControls`), on top of the background that was put back.
+
 A control is only drawn again when something about it changes. But on the main view,
 `AnimateHercUpgradeScreen` draws the Herc's picture every frame, over this part of the screen too.
 The game then has Repair, Sell, Done and Cancel drawn again, by clearing their drawn bit (flags

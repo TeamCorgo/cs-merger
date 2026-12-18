@@ -77,6 +77,13 @@ impl HercUpgradeScreen {
         self.0.add(0x1C).cast::<u32>().write_unaligned(count as u32);
     }
 
+    /// Game function InvalidateShellScreenControls: has the game draw every
+    /// control again the next time it draws the screen.
+    pub unsafe fn invalidate_controls(self) {
+        let function: extern "C" fn(HercUpgradeScreen) = transmute(0x0042_5F1C_usize);
+        function(self);
+    }
+
     /// The place in the table of the control under the mouse this frame, or -1.
     pub unsafe fn control_under_mouse(self) -> u32 {
         read(self.0, 0x4C5)
@@ -150,8 +157,8 @@ pub unsafe fn show_control(control: *mut u8) {
 }
 
 /// Hides the control the way the game hides its own, and puts the screen's
-/// background back where it was.
-pub unsafe fn hide_control(control: *mut u8) {
+/// background back where it was. Returns whether it was shown until now.
+pub unsafe fn hide_control(control: *mut u8) -> bool {
     const SCREEN: usize = 0x0051_3888;
     const SCREEN_CHANGES: usize = SCREEN + 0x94;
     const BACKGROUND: i32 = 1;
@@ -159,7 +166,7 @@ pub unsafe fn hide_control(control: *mut u8) {
 
     let flags = flags(control);
     if flags.read() & HIDDEN != 0 {
-        return;
+        return false;
     }
     flags.write(flags.read() & !HIDDEN | 0x00A0_0000);
 
@@ -176,6 +183,7 @@ pub unsafe fn hide_control(control: *mut u8) {
     let changed: extern "C" fn(usize, i32, i32, i32, i32) = transmute(0x0047_AC80_usize);
     copy(SCREEN, BACKGROUND, FRONT, x, y, x, y, width, height);
     changed(SCREEN_CHANGES, x, y, width, height);
+    true
 }
 
 /// The Herc Upgrade screen's help: the line at the bottom of the screen, and the

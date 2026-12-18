@@ -160,13 +160,20 @@ pub unsafe fn show_or_hide(screen: HercUpgradeScreen) {
         return;
     }
     let show = screen.shows_herc() && game::herc_count() >= 2;
+    let mut hidden_now = false;
     for number in 0..BUTTONS.len() {
         let control = control(number);
         if show {
             game::show_control(control);
         } else {
-            game::hide_control(control);
+            hidden_now |= game::hide_control(control);
         }
+    }
+    // Hiding puts the background back where the buttons were. The game's own
+    // controls there, like Yes and No when selling a Herc, were drawn before
+    // that, so the game has to draw them again.
+    if hidden_now {
+        screen.invalidate_controls();
     }
 }
 
