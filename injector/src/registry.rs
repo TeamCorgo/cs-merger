@@ -71,4 +71,8 @@ pub const MODS: &[Mod] = &[
         name: "change_expand_previous_next_support",
         about: "The , and . keys, and the mouse's Back and Forward buttons, choose the previous and next unit, pilot or Herc. Herc Upgrade also gets < and > buttons.",
     },
+    Mod {
+        name: "change_herc_base_gui",
+        about: "Adds items to the Herc Base menu: Auto Link, which unlinks every Bioderm and links the best ones to the best Hercs, Quick Repair and Save Career.",
+    },
 ];

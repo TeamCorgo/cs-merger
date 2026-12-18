@@ -32,6 +32,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`speed_skip_herc_bay_animations`](mods/speed_skip_herc_bay_animations/README.md) | The Manage and Purchase intros, and the Bio Room doors, finish at once |
 | [`change_add_minimap_movement_cost`](mods/change_add_minimap_movement_cost/README.md) | Mini-Map > Show Movement Cost colours each hex by what it costs to move onto |
 | [`change_expand_previous_next_support`](mods/change_expand_previous_next_support/README.md) | `,` and `.` choose the previous and next Herc in Herc Upgrade too, which also gets `<` and `>` buttons, and the mouse's Back and Forward buttons act like the keys |
+| [`change_herc_base_gui`](mods/change_herc_base_gui/README.md) | Auto Link Bioderms, Quick Repair and Save Career on the Herc Base menu |
 
 Each one demonstrates a different part of the merge:
 
@@ -65,6 +66,8 @@ Each one demonstrates a different part of the merge:
 - **`change_expand_previous_next_support`** hooks the game's *window procedure*, and turns messages it
   doesn't know into ones it does. It also *reopens a screen* for another Herc, and *adds controls*
   to a screen's own table, with settings for each part.
+- **`change_herc_base_gui`** adds *items to a menu* that the game builds from its layout file. Some
+  call the game's own functions, others send one of its menu commands.
 
 Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
 Changes apply the next time the game starts.
