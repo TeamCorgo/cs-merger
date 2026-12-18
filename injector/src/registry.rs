@@ -63,4 +63,8 @@ pub const MODS: &[Mod] = &[
         name: "speed_skip_herc_bay_animations",
         about: "The Herc Manage and Herc Buy intros, and the Bio Room doors, finish at once.",
     },
+    Mod {
+        name: "change_add_minimap_movement_cost",
+        about: "Adds Mini-Map > Show Movement Cost in battle: hexes coloured by what it costs to move onto them.",
+    },
 ];
