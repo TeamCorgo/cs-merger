@@ -59,4 +59,8 @@ pub const MODS: &[Mod] = &[
         name: "speed_skip_cutscenes",
         about: "Promotion videos don't play by themselves, except the last one. Watch them in Communications.",
     },
+    Mod {
+        name: "speed_skip_herc_bay_animations",
+        about: "The Herc Manage and Herc Buy intros, and the Bio Room doors, finish at once.",
+    },
 ];

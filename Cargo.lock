@@ -214,6 +214,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "speed_skip_herc_bay_animations"
+version = "0.1.0"
+dependencies = [
+ "injector-api",
+]
+
+[[package]]
 name = "speed_skip_load_confirmations"
 version = "0.1.0"
 dependencies = [
