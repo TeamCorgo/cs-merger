@@ -26,6 +26,10 @@ const WINDOW_HEIGHT: Var = Var(0x0051_2554);
 /// Whether battles use the whole window.
 pub const WINDOW_SIZED_BATTLES: Var = Var(0x0051_25B8);
 
+/// How the game itself would place its picture in the window: at its own size,
+/// or enlarged.
+pub const VIEWPORT_MODE: Var = Var(0x0051_2568);
+
 /// Size of the picture that the game draws.
 pub const PICTURE_WIDTH: Var = Var(0x0051_38AC);
 pub const PICTURE_HEIGHT: Var = Var(0x0051_38B0);

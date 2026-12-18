@@ -1,7 +1,8 @@
 # Fit Zoom
 
 Enlarges the game to fill its window, and keeps its shape. In battles, it also shows more of the
-map when the window is wider or taller than the original 640 x 480.
+map when the window is wider or taller than the original 640 x 480. You can choose to have battles
+only enlarged, or left as they are in the game.
 
 The mouse, the right-click menu, the line of help text and the movies are adjusted to match. In
 windowed mode, the window opens at a bigger size.
@@ -14,12 +15,18 @@ In `settings.toml`, next to the game:
 [fit_zoom]
 enabled = true
 look = "sharp"
-wide_battles = true
+battles = "wide"
 ```
 
 - `look`: `"sharp"` keeps the hard edges of the pixels, `"smooth"` blends them.
-- `wide_battles`: with `false`, the mod leaves the size of battles to the game, and only enlarges
-  them.
+- `battles`: how the battle map looks. The base screens, and battle popups like the pilot's page,
+  are always enlarged.
+
+| `battles` | Enlarged | More of the map |
+|---|---|---|
+| `"wide"` | Yes | Yes, as far as the shape of the window allows |
+| `"enlarged"` | Yes | No |
+| `"original"` | No: 640 x 480, centred in the window | No |
 
 ## How it works
 
@@ -45,6 +52,11 @@ Worth knowing when you change the code:
   the game leaves a black gap after it, which `src/art.rs` fills.
 - The game has an unfinished zoom of its own, which gets the mouse position wrong. The mod keeps
   it switched off.
+- The game asks for a picture of -1 x -1 when the battle map comes on screen, and for another size
+  when it goes: at the end of a battle, or for a popup. That is how the mod knows that the map is
+  on screen. With `battles = "original"`, it places the map centred at its own size, and the rest
+  enlarged. The game doesn't place a 640 x 480 picture again when only the screen changes, so the
+  mod does it itself each time.
 
 ## Files
 

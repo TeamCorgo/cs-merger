@@ -1,5 +1,6 @@
 //! Fit Zoom: enlarges the game to fill its window, keeping its shape, and
-//! shows more of the map in battles on wide windows.
+//! shows more of the map in battles on wide windows. Players can choose to leave
+//! battles less changed, or as they are in the game.
 //!
 //! The game draws a small 8-bit picture and copies it to the window as it is.
 //! We choose the size of that picture in battles, choose where it goes in the
@@ -16,8 +17,10 @@ mod settings;
 use game::Surface;
 use injector_api::hooks;
 use render::Rect;
+use settings::Battles;
 use std::ffi::c_void;
 use std::ptr::{null, null_mut};
+use std::sync::atomic::{AtomicBool, Ordering};
 use windows_sys::Win32::Graphics::Gdi::HDC;
 
 // original function => replacement
@@ -45,20 +48,39 @@ hooks! {
         => move_movie;
 }
 
+/// Whether the game shows the map of a battle. Not its popups, like the pilot's
+/// page, which are 640 x 480 like the screens of the base.
+static BATTLE_MAP: AtomicBool = AtomicBool::new(false);
+
+unsafe fn shows_original_battle() -> bool {
+    BATTLE_MAP.load(Ordering::Relaxed) && settings::BATTLES.get() == Battles::Original
+}
+
 extern "C" fn choose_battle_size(width: i32, height: i32) {
-    if !settings::WIDE_BATTLES.get() {
-        return unsafe { original::set_picture_size(width, height) };
-    }
+    // The game asks for -1, -1 when the map comes on screen, and for another
+    // size when it goes: at the end of a battle, or for a popup.
+    BATTLE_MAP.store(width < 0 && height < 0, Ordering::Relaxed);
     unsafe {
-        // Off by default, and then battles stay at 640 x 480.
-        game::WINDOW_SIZED_BATTLES.set(1);
-        let (width, height) = if width < 0 && height < 0 {
-            let (window_width, window_height) = game::space_for_picture();
-            layout::battle_size(window_width, window_height)
-        } else {
-            (width, height)
-        };
-        original::set_picture_size(width, height);
+        match settings::BATTLES.get() {
+            Battles::Wide => {
+                // Off by default, and then battles stay at 640 x 480.
+                game::WINDOW_SIZED_BATTLES.set(1);
+                let (width, height) = if width < 0 && height < 0 {
+                    let (window_width, window_height) = game::space_for_picture();
+                    layout::battle_size(window_width, window_height)
+                } else {
+                    (width, height)
+                };
+                original::set_picture_size(width, height);
+            }
+            Battles::Enlarged => original::set_picture_size(width, height),
+            Battles::Original => {
+                original::set_picture_size(width, height);
+                // The picture stays 640 x 480, so the game doesn't place it
+                // again. But the map goes elsewhere than the other screens.
+                place_enlarged(game::VIEWPORT_MODE.get());
+            }
+        }
     }
 }
 
@@ -69,7 +91,12 @@ extern "C" fn place_enlarged(mode: i32) {
 
         let space = game::space_for_picture();
         let picture = (game::PICTURE_WIDTH.get(), game::PICTURE_HEIGHT.get());
-        if let Some(place) = layout::place(space, picture) {
+        let place = if shows_original_battle() {
+            layout::centre(space, picture)
+        } else {
+            layout::place(space, picture)
+        };
+        if let Some(place) = place {
             game::DRAWN_X.set(place.x);
             game::DRAWN_Y.set(place.y);
             game::DRAWN_WIDTH.set(place.w);

@@ -53,6 +53,20 @@ pub fn place(space: (i32, i32), picture: (i32, i32)) -> Option<Rect> {
     })
 }
 
+/// Where a picture goes at its own size: centred. Made smaller to fit if the
+/// space is too small for it. `None` if there is no space.
+pub fn centre(space: (i32, i32), picture: (i32, i32)) -> Option<Rect> {
+    if picture.0 > space.0 || picture.1 > space.1 {
+        return place(space, picture);
+    }
+    Some(Rect {
+        x: (space.0 - picture.0) / 2,
+        y: (space.1 - picture.1) / 2,
+        w: picture.0,
+        h: picture.1,
+    })
+}
+
 /// Converts a position from a length of `from` to a length of `to`.
 pub fn scale(position: i32, to: i32, from: i32) -> i32 {
     if from < 1 {
