@@ -19,7 +19,7 @@ This only matters in battles with reaction fire:
 In `settings.toml`, next to the game:
 
 ```toml
-[change_hault_movement_on_reaction_fire]
+[change_halt_movement_on_reaction_fire]
 enabled = true
 ```
 

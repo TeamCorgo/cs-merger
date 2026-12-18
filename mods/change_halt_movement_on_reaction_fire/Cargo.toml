@@ -1,5 +1,5 @@
 [package]
-name = "change_hault_movement_on_reaction_fire"
+name = "change_halt_movement_on_reaction_fire"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

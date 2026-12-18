@@ -29,7 +29,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "change_hault_movement_on_reaction_fire"
+name = "change_halt_movement_on_reaction_fire"
 version = "0.1.0"
 dependencies = [
  "injector-api",
