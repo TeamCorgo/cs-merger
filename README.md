@@ -31,6 +31,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`speed_skip_cutscenes`](mods/speed_skip_cutscenes/README.md) | Promotion videos don't play by themselves, except the last one |
 | [`speed_skip_herc_bay_animations`](mods/speed_skip_herc_bay_animations/README.md) | The Manage and Purchase intros, and the Bio Room doors, finish at once |
 | [`change_add_minimap_movement_cost`](mods/change_add_minimap_movement_cost/README.md) | Mini-Map > Show Movement Cost colours each hex by what it costs to move onto |
+| [`change_expand_previous_next_support`](mods/change_expand_previous_next_support/README.md) | `,` and `.` choose the previous and next Herc in Herc Upgrade too, which also gets `<` and `>` buttons, and the mouse's Back and Forward buttons act like the keys |
 
 Each one demonstrates a different part of the merge:
 
@@ -60,6 +61,9 @@ Each one demonstrates a different part of the merge:
   fast-forwards *animations* that can't be skipped.
 - **`change_add_minimap_movement_cost`** adds a *menu item* to the game's Windows menu, and a new
   minimap view that the game's own drawing code doesn't know about.
+- **`change_expand_previous_next_support`** hooks the game's *window procedure*, and turns messages it
+  doesn't know into ones it does. It also *reopens a screen* for another Herc, and *adds controls*
+  to a screen's own table, with settings for each part.
 
 Players switch mods on and off, and change their settings, in `settings.toml` next to the game.
 Changes apply the next time the game starts.

@@ -67,4 +67,8 @@ pub const MODS: &[Mod] = &[
         name: "change_add_minimap_movement_cost",
         about: "Adds Mini-Map > Show Movement Cost in battle: hexes coloured by what it costs to move onto them.",
     },
+    Mod {
+        name: "change_expand_previous_next_support",
+        about: "The , and . keys, and the mouse's Back and Forward buttons, choose the previous and next unit, pilot or Herc. Herc Upgrade also gets < and > buttons.",
+    },
 ];

@@ -21,6 +21,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "change_expand_previous_next_support"
+version = "0.1.0"
+dependencies = [
+ "injector-api",
+ "windows-sys",
+]
+
+[[package]]
 name = "change_hault_movement_on_reaction_fire"
 version = "0.1.0"
 dependencies = [
