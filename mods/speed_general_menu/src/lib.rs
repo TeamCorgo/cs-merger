@@ -1,8 +1,13 @@
-//! Load Career on the General Menu: the General Menu shows Load Career right after
-//! Single Player, so loading a career takes one click less.
+//! General Menu: shortcuts on the Top Menu, each with a setting in
+//! `settings.toml`.
 //!
-//! The mod shows the game's own Load Career button there too, so its hotkey, status
-//! bar text, help and result stay the same. The Single Player page is unchanged.
+//! - Load Career: the General Menu shows Load Career right after Single Player,
+//!   so loading a career takes one click less. It is the game's own Load Career
+//!   button, so its hotkey, status bar text, help and result stay the same.
+//! - Start Career first: on the Single Player page, Start Career and Load Career
+//!   swap places.
+
+mod settings;
 
 use injector_api::hooks;
 
@@ -18,34 +23,41 @@ const GENERAL_PAGE: [(usize, i32); 6] = [
     (4, 103), // Exit Game
 ];
 
-/// Where Load Career is on the Single Player page, as in `TOPMENU.BOX`. The General
-/// Menu moves it, so it has to go back.
-const SINGLE_PLAYER_PAGE: [(usize, i32); 1] = [(LOAD_CAREER, 42)];
+/// Where Load Career and Start Career are on the Single Player page, as in
+/// `TOPMENU.BOX`. The General Menu moves Load Career, so it always has to be put
+/// back.
+const SINGLE_PLAYER_PAGE: [(usize, i32); 2] = [(LOAD_CAREER, 42), (START_CAREER, 62)];
+
+/// The same, with the two swapped.
+const SINGLE_PLAYER_PAGE_START_FIRST: [(usize, i32); 2] = [(START_CAREER, 42), (LOAD_CAREER, 62)];
 
 const SINGLE_PLAYER: usize = 0;
 const LOAD_CAREER: usize = 5;
+const START_CAREER: usize = 6;
 
 // original => replacement
 hooks! {
     // Game function ConfigureTopMenuSubmenu: shows the buttons of the page the Top
     // Menu is on. It runs when the menu opens and whenever it changes pages.
-    0x0040_88C4: extern "C" fn show_page(menu: *mut u8) => show_page_with_load_career;
+    0x0040_88C4: extern "C" fn show_page(menu: *mut u8) => show_page_with_shortcuts;
 }
 
-extern "C" fn show_page_with_load_career(menu: *mut u8) {
+extern "C" fn show_page_with_shortcuts(menu: *mut u8) {
     unsafe {
         original::show_page(menu);
         // The positions come from TOPMENU.BOX again each time the menu opens, so
         // there is nothing to undo when it closes.
         let top = menu.add(4).cast::<i32>().read_unaligned();
         match page(menu) {
+            1 if settings::START_CAREER_FIRST.get() => place(top, &SINGLE_PLAYER_PAGE_START_FIRST),
             1 => place(top, &SINGLE_PLAYER_PAGE),
             // The original treats every page it doesn't know as the General Menu.
             2 | 3 => {}
-            _ => {
+            _ if settings::LOAD_CAREER.get() => {
                 show(LOAD_CAREER);
                 place(top, &GENERAL_PAGE);
             }
+            _ => {}
         }
     }
 }

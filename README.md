@@ -26,7 +26,7 @@ Each program is written in Rust and compiled inside Docker, so you don't need to
 | [`change_persistent_wrecks`](mods/change_persistent_wrecks/README.md) | Wrecks stay on the map for the whole battle |
 | [`speed_skip_load_confirmations`](mods/speed_skip_load_confirmations/README.md) | No more box that says a saved game was loaded |
 | [`change_halt_movement_on_reaction_fire`](mods/change_halt_movement_on_reaction_fire/README.md) | Your walking unit stops when an enemy shoots at it, hit or miss |
-| [`speed_add_load_career`](mods/speed_add_load_career/README.md) | Load Career is on the General Menu, right after Single Player |
+| [`speed_general_menu`](mods/speed_general_menu/README.md) | Load Career on the General Menu, and Start Career first on the Single Player page |
 | [`fix_bioderm_facility_audio_glitch`](mods/fix_bioderm_facility_audio_glitch/README.md) | In the Bio Room, holding the mouse button or a key opens a station once |
 | [`speed_skip_cutscenes`](mods/speed_skip_cutscenes/README.md) | Promotion videos don't play by themselves, except the last one |
 | [`speed_skip_herc_bay_animations`](mods/speed_skip_herc_bay_animations/README.md) | The Manage and Purchase intros, and the Bio Room doors, finish at once |
@@ -53,7 +53,8 @@ Each one demonstrates a different part of the merge:
   the rest to the original function.
 - **`change_halt_movement_on_reaction_fire`** runs the original function first, and then *adds* a
   step of its own.
-- **`speed_add_load_career`** rearranges the game's own *menu buttons*, without adding any.
+- **`speed_general_menu`** rearranges the game's own *menu buttons*, without adding any, with a
+  setting for each change.
 - **`fix_bioderm_facility_audio_glitch`** fixes a bug in how the game reads the *mouse and keyboard*.
 - **`speed_skip_cutscenes`** replaces one small *function* that about ten screens ask, so one change
   covers all of them.

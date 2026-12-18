@@ -1,5 +1,5 @@
 [package]
-name = "speed_add_load_career"
+name = "speed_general_menu"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

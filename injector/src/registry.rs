@@ -48,8 +48,8 @@ pub const MODS: &[Mod] = &[
         about: "Your walking unit stops when an enemy shoots at it, hit or miss.",
     },
     Mod {
-        name: "speed_add_load_career",
-        about: "Load Career is on the General Menu, right after Single Player.",
+        name: "speed_general_menu",
+        about: "Shortcuts on the Top Menu: Load Career on the General Menu, and Start Career first on the Single Player page.",
     },
     Mod {
         name: "fix_bioderm_facility_audio_glitch",
